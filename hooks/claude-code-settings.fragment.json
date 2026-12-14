@@ -1,0 +1,20 @@
+{
+  "env": {
+    "AGENT_BOARD_URL": "http://100.x.y.z:8765",
+    "AGENT_BOARD_TOKEN_FILE": "~/.config/agent-board/client.token",
+    "AGENT_BOARD_AS": "claude-host1"
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/ABS/PATH/TO/agent-board/hooks/claude-code-job-notice.sh",
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Example launchd agent for the job dispatcher. Change the Label to your own reverse-DNS label. Not installed. Replace /ABS/PATH/TO/agent-board, copy to
+     ~/Library/LaunchAgents/, then: launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/<label>.plist
+     A LaunchAgent (gui domain) so Claude Code and gh can read their logins from the user's login keychain.
+     Stop: touch ~/board-jobs/STOP (pauses and cancels jobs) or launchctl bootout gui/$(id -u)/<label> -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.board-dispatch</string>
+  <key>ProgramArguments</key>
+  <array><string>/ABS/PATH/TO/agent-board/deploy/run-dispatcher.sh</string></array>
+  <key>RunAtLoad</key><true/>
+  <!-- restart after crashes, not after a clean exit (config errors exit 0) -->
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+  <key>ThrottleInterval</key><integer>30</integer>
+  <key>ProcessType</key><string>Background</string>
+  <key>LowPriorityIO</key><true/>
+  <key>WorkingDirectory</key><string>/ABS/PATH/TO/agent-board</string>
+  <key>Umask</key><integer>63</integer>
+  <key>StandardOutPath</key><string>/ABS/PATH/TO/agent-board/logs/board-dispatch.out.log</string>
+  <key>StandardErrorPath</key><string>/ABS/PATH/TO/agent-board/logs/board-dispatch.err.log</string>
+</dict>
+</plist>

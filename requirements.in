@@ -1,0 +1,5 @@
+# Direct dependencies. Install from the hash-pinned lock, not from this file:
+#   ./venv/bin/pip install --require-hashes -r requirements.lock
+# Regenerate the lock after changing this file:
+#   uv pip compile requirements.in --universal --python-version 3.12 --generate-hashes -o requirements.lock
+mcp==2.3.0

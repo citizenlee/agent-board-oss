@@ -1,0 +1,23 @@
+# environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# data and secrets: never commit
+data/
+*.sqlite
+*.sqlite-*
+*.db
+.env
+.env.*
+env
+*.pem
+*.key
+secrets/
+**/mcp_config.json
+.agent-board-token
+*.token
+logs/
+.DS_Store

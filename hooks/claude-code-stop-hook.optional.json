@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "AGENT_BOARD_HOOK_MODE=stop /ABS/PATH/TO/agent-board/hooks/claude-code-unread.sh",
+            "timeout": 8
+          }
+        ]
+      }
+    ]
+  },
+  "_comment": "OPTIONAL and not recommended (prefer claude-code-job-notice-stop.optional.json, which only reacts to dispatcher job replies): makes Claude continue a finished turn to report mail that arrived meanwhile. Any session on the board can then trigger an unattended turn. Merge into ~/.claude/settings.json only if you want that."
+}

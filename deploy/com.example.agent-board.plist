@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Example launchd job. Change the Label to your own reverse-DNS label. Not installed. Copy to ~/Library/LaunchAgents/ after replacing
+     /ABS/PATH/TO/agent-board, then: launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/<label>.plist
+     No secrets here: the launcher reads ~/.config/agent-board/env. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.agent-board</string>
+  <key>ProgramArguments</key>
+  <array><string>/ABS/PATH/TO/agent-board/deploy/run-agent-board.sh</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>15</integer>
+  <key>WorkingDirectory</key><string>/ABS/PATH/TO/agent-board</string>
+  <key>Umask</key><integer>63</integer>
+  <!-- logs under the repo (mode 700 dir), not world-readable /tmp -->
+  <key>StandardOutPath</key><string>/ABS/PATH/TO/agent-board/logs/agent-board.out.log</string>
+  <key>StandardErrorPath</key><string>/ABS/PATH/TO/agent-board/logs/agent-board.err.log</string>
+</dict>
+</plist>

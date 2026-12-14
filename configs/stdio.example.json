@@ -1,0 +1,13 @@
+{
+  "_comment": "Alternative stdio transport, for a client on the same machine as the board. HTTP is preferred so several harnesses share one store.",
+  "mcpServers": {
+    "agent-board": {
+      "command": "/ABS/PATH/TO/agent-board/venv/bin/python",
+      "args": ["-P", "-m", "agent_board", "--stdio"],
+      "env": {
+        "PYTHONPATH": "/ABS/PATH/TO/agent-board",
+        "AGENT_BOARD_DB": "/ABS/PATH/TO/agent-board/data/board.sqlite"
+      }
+    }
+  }
+}

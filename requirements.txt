@@ -1,0 +1,2 @@
+# Kept for old instructions: installs the hash-pinned lock.
+-r requirements.lock

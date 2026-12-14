@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/ABS/PATH/TO/agent-board/hooks/claude-code-unread.sh",
+            "timeout": 8
+          }
+        ]
+      }
+    ]
+  },
+  "_comment": "OPTIONAL, instead of the job-notice hook in claude-code-settings.fragment.json (do not install both): prints every unread message, wrapped as untrusted data, and marks it read. Needs the same env block as the fragment."
+}

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "AGENT_BOARD_HOOK_MODE=stop /ABS/PATH/TO/agent-board/hooks/claude-code-job-notice.sh",
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  },
+  "_comment": "OPTIONAL, off by default. When Claude finishes a turn and a dispatcher job has reported back, Claude takes one more turn to read and relay it (stop_hook_active stops it looping). Only a reply from the dispatch-worker session, in the exact board-job/v1 format, can trigger it; message text never reaches the hook output. Same env block as the fragment."
+}

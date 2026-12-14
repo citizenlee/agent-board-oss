@@ -1,0 +1,13 @@
+# DRAFT fragment for ~/.codex/config.toml. Do not install until the user says so.
+# Codex is an MCP *client* here. bearer_token_env_var is documented at
+# https://developers.openai.com/codex/mcp (Streamable HTTP servers): Codex reads the token from
+# that environment variable at launch, so no secret goes in the file.
+
+[mcp_servers.agent-board]
+url = "http://100.x.y.z:8765/mcp"
+bearer_token_env_var = "AGENT_BOARD_CODEX_TOKEN"  # Codex's own credential (e.g. codex-host1*), not Claude's
+# Optional: keep a long-running wait_for_message call from timing out too early.
+tool_timeout_sec = 90
+
+# Equivalent CLI: codex mcp add agent-board --url http://100.x.y.z:8765/mcp --bearer-token-env-var AGENT_BOARD_CODEX_TOKEN
+# (check `codex mcp add --help` for the exact flag name on the installed version)

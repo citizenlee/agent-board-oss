@@ -1,0 +1,10 @@
+{
+  "_comment": "Generic remote (Streamable HTTP) MCP client entry. Adjust to your client's config format. Keep the bearer value in an environment variable or a mode-600 file, never in git.",
+  "mcpServers": {
+    "agent-board": {
+      "type": "http",
+      "url": "http://127.0.0.1:8765/mcp",
+      "headers": { "Authorization": "Bearer ${AGENT_BOARD_TOKEN}" }
+    }
+  }
+}
